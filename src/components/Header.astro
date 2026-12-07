@@ -3,13 +3,14 @@ import { ArrowRight, ArrowUpRight, MessageCircle, Phone } from '@lucide/astro';
 import Logo from './Logo.astro';
 import { site, contactLinks } from '../data/site';
 
+// `section`: the home-page section that lights this link up while it is on screen.
 const links = [
-  { href: '/services/', label: 'Services', hint: 'Software, apps, cloud, data & AI' },
-  { href: '/services/managed-it/', label: 'Managed IT', hint: 'We run and improve your IT' },
-  { href: '/#industries', label: 'Industries', hint: 'Who we build for' },
-  { href: '/work/', label: 'Work', hint: 'Case studies' },
-  { href: '/#start', label: 'Get started', hint: 'Three easy ways to begin' },
-  { href: '/#about', label: 'About', hint: 'Who we are' },
+  { href: '/services/', label: 'Services', hint: 'Software, apps, cloud, data & AI', section: 'services' },
+  { href: '/services/managed-it/', label: 'Managed IT', hint: 'We run and improve your IT', section: 'managed' },
+  { href: '/#industries', label: 'Industries', hint: 'Who we build for', section: 'industries' },
+  { href: '/work/', label: 'Work', hint: 'Case studies', section: 'work' },
+  { href: '/#start', label: 'Get started', hint: 'Three easy ways to begin', section: 'start' },
+  { href: '/#about', label: 'About', hint: 'Who we are', section: 'about' },
 ];
 // The menu sheet also lists Contact.
 const menuLinks = [...links, { href: '/contact/', label: 'Contact', hint: 'Phone, WhatsApp or email' }];
@@ -25,7 +26,7 @@ const current = Astro.url.pathname;
 
     <nav class="header__nav" aria-label="Main">
       {links.map((link) => (
-        <a href={link.href} aria-current={current === link.href ? 'page' : undefined}>
+        <a href={link.href} data-section={link.section} aria-current={current === link.href ? 'page' : undefined}>
           {link.label}
         </a>
       ))}
@@ -47,7 +48,11 @@ const current = Astro.url.pathname;
         <div class="menu__panel">
           <nav class="menu__links" aria-label="Main (mobile)">
             {menuLinks.map((link, i) => (
-              <a href={link.href} aria-current={current === link.href ? 'page' : undefined}>
+              <a
+                href={link.href}
+                data-section={'section' in link ? link.section : undefined}
+                aria-current={current === link.href ? 'page' : undefined}
+              >
                 <span class="menu__num">{String(i + 1).padStart(2, '0')}</span>
                 <span class="menu__label">
                   {link.label}
@@ -93,6 +98,35 @@ const current = Astro.url.pathname;
       }
     });
   });
+
+  // Home page: the menu follows the scroll — the link for the section on screen lights up.
+  if (location.pathname === '/') {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+    const ids = [...new Set(links.map((link) => link.dataset.section!))];
+    let active: string | null = null;
+
+    const show = (id: string | null) => {
+      if (id === active) return;
+      active = id;
+      for (const link of links) link.classList.toggle('is-active', link.dataset.section === id);
+    };
+
+    // A section counts as "on screen" when it crosses a thin band just above the middle of the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (entry.isIntersecting) show(id);
+          else if (id === active) show(null);
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    for (const id of ids) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+  }
 </script>
 
 <style>
@@ -121,8 +155,33 @@ const current = Astro.url.pathname;
   }
 
   .header__nav a {
+    position: relative;
     color: #b4bac5;
     transition: color 0.3s var(--ease);
+  }
+
+  /* Red underline that slides in under the current page / the section on screen */
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.45rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-red-light);
+    transform: scaleX(0);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .header__nav a.is-active,
+  .header__nav a[aria-current='page'] {
+    color: var(--color-white);
+  }
+
+  .header__nav a.is-active::after,
+  .header__nav a[aria-current='page']::after {
+    transform: scaleX(1);
   }
 
   .header__nav a:hover,
@@ -306,7 +365,9 @@ const current = Astro.url.pathname;
   }
 
   .menu__links a[aria-current='page'] .menu__num,
-  .menu__links a[aria-current='page'] .menu__label {
+  .menu__links a[aria-current='page'] .menu__label,
+  .menu__links a.is-active .menu__num,
+  .menu__links a.is-active .menu__label {
     color: var(--color-red-light);
   }
 
@@ -380,6 +441,9 @@ const current = Astro.url.pathname;
       animation: none;
     }
 
+    .header__nav a::after {
+      transition: none;
+    }
     .menu__bars span {
       transition: none;
     }
