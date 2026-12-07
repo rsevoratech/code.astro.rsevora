@@ -104,7 +104,7 @@ Kept for reference in case hosting moves. Hostinger's shared hosting does not ru
 3. Create an FTP account and add these GitHub repository secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
 4. Add a deploy workflow that runs `pnpm install --frozen-lockfile && pnpm build` and uploads `dist/` to `public_html/`. _(Not set up — only needed if moving to Hostinger.)_
 
-If hosting moves to Apache/Hostinger, add a `public/.htaccess` for HTTPS redirects, security headers, caching and the 404 page (the Silver Fox project has one to copy), and a `public/.assetsignore` listing it so Cloudflare does not upload it.
+For Apache/Hostinger hosting, `public/.htaccess` already sets the HTTPS redirect, security headers, caching and the 404 page; `public/.assetsignore` keeps it out of the Cloudflare upload. Keep `.htaccess` and `public/_headers` in sync.
 
 ## Lead forms — Google Apps Script
 
