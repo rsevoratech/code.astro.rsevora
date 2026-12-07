@@ -34,8 +34,9 @@ export const site = {
   description:
     'Rsevora builds, runs and continuously improves custom software, enterprise applications, cloud platforms and data & AI solutions for growing businesses and enterprises — on any technology.',
 
-  // TODO before launch: replace with the real domain once it is bought and connected (docs/DEPLOYMENT.md).
-  url: 'https://rsevora.com',
+  // The live address. Canonical URLs, the sitemap and the share image (og.png) are built from it.
+  // TODO: switch to the real domain once it is bought and connected (docs/DEPLOYMENT.md).
+  url: 'https://code-astro-rsevora.rsevoratech.workers.dev',
 
   contact: {
     phone: '+91 83004 53204',

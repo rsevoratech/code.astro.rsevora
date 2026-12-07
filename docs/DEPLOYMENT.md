@@ -68,7 +68,7 @@ No API keys or secrets are needed — the site has none, and Cloudflare reads th
 
 ### 3. Domain
 
-The domain is not bought yet. `site.url` in [`src/data/site.ts`](../src/data/site.ts) is a placeholder (`https://rsevora.com`) — update it when the domain is decided, because canonical URLs, the sitemap and social previews are built from it.
+The domain is not bought yet. Until it is, `site.url` in [`src/data/site.ts`](../src/data/site.ts) is the live workers.dev address (`https://code-astro-rsevora.rsevoratech.workers.dev`). Switch it to the real domain once connected, because canonical URLs, the sitemap and the share image (`public/og.png`, source `design/og-image.html`) are built from it.
 
 1. In Cloudflare, _Add a domain_ → enter it → Free plan. Delete any imported `A`/`CNAME` records for `@` and `www` (registrar parking). Cloudflare shows two nameservers.
 2. At the registrar, turn off DNSSEC if it is on and change the nameservers to Cloudflare's two.
