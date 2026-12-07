@@ -2,6 +2,8 @@
 <!--
   Source of public/og.png — the picture shown when a link to the site is shared
   (WhatsApp, LinkedIn, Slack, X…). 1200x630.
+  WhatsApp's small preview crops a centred square (x 285–915), so the logo, name and
+  headline sit in the middle; the dot streams stay outside that square.
   To regenerate after editing: open this file in Chrome at exactly 1200x630
   (DevTools device toolbar) and capture a screenshot, or ask Claude to re-render it.
   Fonts load from node_modules, so run `pnpm install` first.
@@ -43,11 +45,15 @@
         padding: 64px 72px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
         overflow: hidden;
+        text-align: center;
         background:
-          radial-gradient(60% 75% at 100% 0%, rgb(224 45 45 / 0.32), transparent 70%),
-          radial-gradient(45% 60% at 0% 100%, rgb(224 45 45 / 0.14), transparent 70%), #0a0b0f;
+          radial-gradient(38% 60% at 50% 42%, rgb(224 45 45 / 0.26), transparent 75%),
+          radial-gradient(40% 70% at 100% 0%, rgb(224 45 45 / 0.18), transparent 70%),
+          radial-gradient(40% 70% at 0% 100%, rgb(224 45 45 / 0.12), transparent 70%), #0a0b0f;
       }
 
       /* Dot grid */
@@ -58,10 +64,17 @@
         background-image: radial-gradient(rgb(255 255 255 / 0.12) 1.5px, transparent 2px);
         background-size: 28px 28px;
         background-position: 14px 14px;
-        mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.35), #000 70%);
+        mask-image: radial-gradient(ellipse 40% 60% at 50% 50%, rgb(0 0 0 / 0.25), #000 100%);
       }
 
       /* "Processing" streams, like the site background */
+      .s5 {
+        left: 54px;
+        top: 26px;
+        height: 168px;
+        mask-image: linear-gradient(to bottom, transparent, #000);
+      }
+
       .stream {
         position: absolute;
         width: 4px;
@@ -81,13 +94,13 @@
         background: radial-gradient(circle, #ffe1e1 3px, rgb(255 82 82 / 0.35) 4px, transparent 11px);
       }
       .s1 {
-        left: 922px;
+        left: 950px;
         top: 26px;
         height: 252px;
         mask-image: linear-gradient(to bottom, transparent, #000);
       }
       .s2 {
-        left: 1034px;
+        left: 1062px;
         top: 166px;
         height: 196px;
         mask-image: linear-gradient(to bottom, transparent, #000);
@@ -99,9 +112,9 @@
         mask-image: linear-gradient(to bottom, transparent, #000);
       }
       .s4 {
-        left: 810px;
-        top: 362px;
-        height: 168px;
+        left: 166px;
+        top: 250px;
+        height: 224px;
         mask-image: linear-gradient(to bottom, transparent, #000);
       }
 
@@ -109,21 +122,22 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 26px;
         font-family: 'Space Grotesk', sans-serif;
-        font-size: 44px;
+        font-size: 92px;
         font-weight: 700;
         letter-spacing: -0.03em;
       }
 
       .title {
         position: relative;
-        max-width: 900px;
+        max-width: 600px;
         font-family: 'Space Grotesk', sans-serif;
-        font-size: 82px;
-        font-weight: 700;
-        line-height: 1.02;
-        letter-spacing: -0.04em;
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: #e8eaee;
       }
 
       .title span {
@@ -135,8 +149,8 @@
         display: flex;
         align-items: center;
         gap: 14px;
-        font-size: 26px;
-        color: #c7ccd5;
+        font-size: 22px;
+        color: #a3a9b5;
       }
 
       .foot b {
@@ -153,9 +167,10 @@
       <span class="stream s2"></span>
       <span class="stream s3"></span>
       <span class="stream s4"></span>
+      <span class="stream s5"></span>
 
       <div class="brand">
-        <svg width="60" height="60" viewBox="0 0 48 48" aria-hidden="true">
+        <svg width="104" height="104" viewBox="0 0 48 48" aria-hidden="true">
           <rect width="48" height="48" rx="12" fill="#E02D2D"></rect>
           <path
             d="M14 35V23a9 9 0 0 1 9-9h1"
@@ -169,7 +184,7 @@
         rsevora
       </div>
 
-      <h1 class="title">Engineering the systems your business <span>runs on.</span></h1>
+      <h1 class="title">Engineering the systems your&nbsp;business <span>runs on.</span></h1>
 
       <p class="foot">Custom software <b></b> Cloud <b></b> Data &amp; AI <b></b> Managed IT</p>
     </div>
