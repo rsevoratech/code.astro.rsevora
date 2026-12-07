@@ -1,0 +1,67 @@
+/* Design tokens — the single place for brand colours, type and spacing. */
+
+:root {
+  /* Surfaces (dark theme) */
+  --color-ink: #0a0b0f;
+  --color-ink-2: #0d0e13;
+  --color-ink-3: #08090c;
+  --color-surface: rgb(18 20 26 / 0.82);
+  --color-surface-solid: #12141a;
+  --color-raised: #1a1d25;
+  --color-screen: #0d0f14;
+
+  /* Lines */
+  --color-line-soft: #1e2129;
+  --color-line: #23262f;
+  --color-line-strong: #2e323c;
+  --color-line-hover: #3a3e48;
+
+  /* Text — all pass 4.5:1 on --color-ink */
+  --color-white: #ffffff;
+  --color-text: #e8eaee;
+  --color-text-soft: #c7ccd5;
+  --color-text-muted: #a3a9b5;
+  --color-text-subtle: #8a909c;
+
+  /* Brand red: fill for logo and buttons (white text 4.6:1); light for text and icons on dark (6:1) */
+  --color-red: #e02d2d;
+  --color-red-light: #ff5252;
+  --color-red-tint: rgb(224 45 45 / 0.1);
+  --color-red-glow: rgb(224 45 45 / 0.18);
+
+  --color-green: #4ade80;
+  --color-whatsapp: #25d366;
+  --color-violet: #8b9cff;
+  --color-amber: #fbbf24;
+  --color-error: #ff6b6b;
+
+  /* Type */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.3125rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --display-1: clamp(2.6rem, 1rem + 6vw, 5.75rem);
+  --display-2: clamp(2.1rem, 1rem + 4vw, 4.5rem);
+  --display-3: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  --display-4: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+
+  /* Layout */
+  --container: 75rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2rem);
+  /* Kept modest so common laptops (1366x768) and phones are not mostly empty space */
+  --section-space: clamp(2.5rem, 0.5rem + 6vw, 6.5rem);
+  --header-height: 4.5rem;
+  --radius-sm: 0.75rem;
+  --radius: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2.25rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

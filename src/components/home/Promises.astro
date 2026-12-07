@@ -1,0 +1,74 @@
+---
+import { ShieldCheck } from '@lucide/astro';
+import { promises } from '../../data/home';
+---
+
+<section class="section section--flush-top" id="promises">
+  <div class="container">
+    <div class="promises card reveal">
+      <div class="promises__head">
+        <p class="eyebrow">Our promise to every client</p>
+        <h2 class="display-4">
+          In writing, <span class="accent">in every contract.</span>
+        </h2>
+      </div>
+      <ul class="promises__list" role="list">
+        {promises.map((promise) => (
+          <li>
+            <ShieldCheck size={22} stroke-width={1.7} aria-hidden="true" />
+            <span>
+              <strong>{promise.title}</strong>
+              {promise.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .promises {
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  }
+
+  @media (min-width: 60rem) {
+    .promises {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  .promises__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .promises__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem 2rem;
+    padding: 0;
+  }
+
+  .promises__list li {
+    display: flex;
+    gap: 0.85rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .promises__list svg {
+    flex: none;
+    color: var(--color-red-light);
+  }
+
+  .promises__list strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 1rem;
+    color: var(--color-white);
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkPreview from '../../components/WorkPreview.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Case studies"
+  description="Projects designed, built and run by Rsevora — the challenge, our solution and the result."
+>
+  <PageHero
+    eyebrow="Our work"
+    title="Proof,"
+    accent="not promises."
+    lede="Each project starts with a business problem. Here is what we were asked to solve, how we solved it and what changed."
+  />
+
+  <section class="section section--flush-top">
+    <div class="container projects">
+      {projects.map(({ id, data }) => (
+        <a href={`/work/${id}/`} class="project card tile reveal">
+          <div class="project__visual">
+            <WorkPreview kind={data.preview} title={data.title} />
+          </div>
+          <div class="project__text">
+            <p class="project__meta">
+              <span class="chip">{data.industry}</span>
+            </p>
+            <h2>{data.title}</h2>
+            <p>{data.summary}</p>
+            <ul class="project__services" role="list">
+              {data.services.map((service) => (
+                <li>{service}</li>
+              ))}
+            </ul>
+            <span class="link-arrow">Read the case study ›</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Your project could be next." accent="Let’s talk." />
+</BaseLayout>
+
+<style>
+  .projects {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .project {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    overflow: hidden;
+  }
+
+  @media (min-width: 60rem) {
+    .project {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+    }
+  }
+
+  .project__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .project h2 {
+    font-size: var(--display-4);
+    letter-spacing: -0.03em;
+  }
+
+  .project__text > p:not(.project__meta) {
+    color: var(--color-text-muted);
+  }
+
+  .project__services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    padding: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-soft);
+  }
+
+  .project__services li::before {
+    content: '— ';
+    color: var(--color-red-light);
+  }
+</style>

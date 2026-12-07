@@ -1,0 +1,595 @@
+---
+import { site, contactLinks } from '../../data/site';
+
+const kpis = ['Orders today', 'Fulfilment', 'Active users'];
+const sideNav = ['Orders', 'Inventory', 'Customers', 'Integrations', 'Reports'];
+const orders = [
+  { status: 'Shipped', tone: 'ok' },
+  { status: 'Packed', tone: 'warn' },
+  { status: 'Shipped', tone: 'ok' },
+  { status: 'New', tone: 'new' },
+];
+const bars = Array.from({ length: 14 }, (_, i) => i);
+---
+
+<section class="hero" id="top">
+  <div class="container hero__inner">
+    <p class="hero__pill enter">
+      <span class="hero__dot pulse"></span>IT solutions for growing businesses &amp; enterprises
+    </p>
+    <h1 class="display-1 hero__title enter enter--1">
+      Engineering the systems your business <span class="accent">runs on.</span>
+    </h1>
+    <p class="lede hero__lede enter enter--2">
+      Custom software, enterprise platforms, cloud and AI.
+      <span class="hero__lede-more">
+        We build it, run it and keep improving it — so you can focus on running your business. For clients across
+        {site.contact.serviceArea}, on any technology.
+      </span>
+      <span class="hero__lede-short">We build it, run it and keep improving it.</span>
+    </p>
+    <div class="hero__actions enter enter--3">
+      <a href={contactLinks.booking} class="btn btn--primary">
+        Book a consultation
+      </a>
+      <a href="/work/" class="btn btn--ghost">
+        See our work
+      </a>
+    </div>
+    {site.companyProfile && (
+      <a href={site.companyProfile} class="hero__profile enter enter--3" download>
+        or download our company profile (PDF)
+      </a>
+    )}
+
+    <div class="scene enter enter--4" aria-hidden="true">
+      <div class="settle">
+        <div class="laptop">
+          <div class="laptop__screen">
+            <div class="app__side">
+              <span class="app__brand">
+                <span></span>Operations
+              </span>
+              <span class="app__nav app__nav--active">Overview</span>
+              {sideNav.map((item) => (
+                <span class="app__nav">{item}</span>
+              ))}
+            </div>
+            <div class="app__main">
+              <div class="app__top">
+                <span>Overview</span>
+                <span class="app__search"></span>
+              </div>
+              <div class="app__kpis">
+                {kpis.map((kpi) => (
+                  <div class="app__kpi">
+                    <span class="app__kpi-label">{kpi}</span>
+                    <span class="app__kpi-value" />
+                    <span class="app__kpi-track">
+                      <span class="fill-line" />
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div class="app__chart">
+                {bars.map(() => (
+                  <span class="bar" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop__base"></div>
+
+        <div class="phone float">
+          <div class="phone__screen">
+            <span class="phone__title">Your orders</span>
+            {orders.map((order) => (
+              <div class="phone__row">
+                <span class="phone__thumb" />
+                <span class="phone__lines">
+                  <span />
+                  <span />
+                </span>
+                <span class:list={['phone__status', `is-${order.tone}`]}>{order.status}</span>
+              </div>
+            ))}
+            <span class="phone__cta">Track delivery</span>
+          </div>
+        </div>
+
+        <div class="chip-float chip-float--sync float--late">
+          <span class="pulse"></span>ERP ↔ CRM sync live
+        </div>
+        <div class="chip-float chip-float--deploy float">
+          <span class="ok">✓</span> deploy · production
+          <br />
+          <span class="dim">build passed · 0 errors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    padding-top: clamp(4.5rem, 3rem + 5vw, 7rem);
+    text-align: center;
+  }
+
+  .hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface-solid);
+    font-size: var(--text-sm);
+    color: var(--color-text-soft);
+  }
+
+  .hero__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-red-light);
+  }
+
+  .hero__title {
+    max-width: 66rem;
+  }
+
+  .hero__lede {
+    font-size: var(--text-lg);
+    max-width: 44rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+
+  .hero__profile {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-line-hover);
+  }
+
+  /* ----- Device scene ----- */
+
+  .scene {
+    position: relative;
+    width: 100%;
+    max-width: 66rem;
+    margin-top: 3rem;
+    padding-bottom: 2.5rem;
+    text-align: left;
+  }
+
+  .settle {
+    position: relative;
+  }
+
+  .laptop {
+    width: 88%;
+    margin-inline: auto;
+    padding: 12px 12px 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 22px 22px 0 0;
+    background: var(--color-raised);
+  }
+
+  .laptop__screen {
+    display: flex;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    background: var(--color-screen);
+  }
+
+  .laptop__base {
+    width: 96%;
+    height: 16px;
+    margin-inline: auto;
+    border-radius: 0 0 18px 18px;
+    background: var(--color-line);
+  }
+
+  .app__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 170px;
+    padding: 20px 16px;
+    border-right: 1px solid var(--color-line-soft);
+  }
+
+  .app__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-white);
+  }
+
+  .app__brand span {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--color-red);
+  }
+
+  .app__nav {
+    padding: 0 10px;
+    font-size: 12px;
+    color: var(--color-text-subtle);
+  }
+
+  .app__nav--active {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--color-raised);
+    color: var(--color-white);
+  }
+
+  .app__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .app__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-white);
+  }
+
+  .app__search {
+    width: 30%;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--color-raised);
+  }
+
+  .app__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .app__kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+    background: var(--color-surface-solid);
+  }
+
+  .app__kpi-label {
+    overflow: hidden;
+    font-size: 11px;
+    color: var(--color-text-subtle);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .app__kpi-value {
+    width: 60%;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--color-line-strong);
+  }
+
+  .app__kpi-track {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-line-soft);
+  }
+
+  .app__kpi-track span {
+    display: block;
+    width: 70%;
+    height: 100%;
+    background: var(--color-red-light);
+  }
+
+  .app__chart {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 0;
+    padding: 16px;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+    background: var(--color-surface-solid);
+  }
+
+  .app__chart .bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background: var(--color-line-strong);
+  }
+
+  .app__chart .bar:nth-child(1) {
+    height: 38%;
+  }
+  .app__chart .bar:nth-child(2) {
+    height: 52%;
+    animation-delay: 0.06s;
+  }
+  .app__chart .bar:nth-child(3) {
+    height: 44%;
+    animation-delay: 0.12s;
+  }
+  .app__chart .bar:nth-child(4) {
+    height: 66%;
+    animation-delay: 0.18s;
+  }
+  .app__chart .bar:nth-child(5) {
+    height: 58%;
+    animation-delay: 0.24s;
+  }
+  .app__chart .bar:nth-child(6) {
+    height: 72%;
+    animation-delay: 0.3s;
+  }
+  .app__chart .bar:nth-child(7) {
+    height: 61%;
+    animation-delay: 0.36s;
+  }
+  .app__chart .bar:nth-child(8) {
+    height: 80%;
+    animation-delay: 0.42s;
+  }
+  .app__chart .bar:nth-child(9) {
+    height: 70%;
+    animation-delay: 0.48s;
+  }
+  .app__chart .bar:nth-child(10) {
+    height: 86%;
+    animation-delay: 0.54s;
+  }
+  .app__chart .bar:nth-child(11) {
+    height: 78%;
+    animation-delay: 0.6s;
+  }
+  .app__chart .bar:nth-child(12) {
+    height: 92%;
+    animation-delay: 0.66s;
+  }
+  .app__chart .bar:nth-child(13) {
+    height: 84%;
+    animation-delay: 0.72s;
+  }
+  .app__chart .bar:nth-child(14) {
+    height: 96%;
+    animation-delay: 0.78s;
+    background: var(--color-red);
+  }
+
+  .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 200px;
+    height: 410px;
+    padding: 9px;
+    border: 1px solid var(--color-line-hover);
+    border-radius: 38px;
+    background: var(--color-raised);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+  }
+
+  .phone__screen {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    overflow: hidden;
+    padding: 28px 14px 14px;
+    border-radius: 30px;
+    background: var(--color-screen);
+  }
+
+  .phone__title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-white);
+  }
+
+  .phone__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+    background: var(--color-surface-solid);
+  }
+
+  .phone__thumb {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--color-raised);
+  }
+
+  .phone__lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .phone__lines span {
+    height: 7px;
+    width: 80%;
+    border-radius: 3px;
+    background: var(--color-line-hover);
+  }
+
+  .phone__lines span + span {
+    width: 50%;
+    background: var(--color-line);
+  }
+
+  .phone__status {
+    font-size: 10px;
+  }
+
+  .is-ok {
+    color: var(--color-green);
+  }
+  .is-warn {
+    color: var(--color-amber);
+  }
+  .is-new {
+    color: var(--color-red-light);
+  }
+
+  .phone__cta {
+    margin-top: auto;
+    padding: 9px;
+    border-radius: 999px;
+    background: var(--color-red);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .chip-float {
+    position: absolute;
+    padding: 12px 16px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 14px;
+    background: rgb(18 20 26 / 0.92);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+    font-size: 13px;
+    color: var(--color-text);
+  }
+
+  .chip-float--sync {
+    top: 90px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chip-float--sync span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-green);
+  }
+
+  .chip-float--deploy {
+    bottom: 70px;
+    left: 3%;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-text-soft);
+  }
+
+  .chip-float .ok {
+    color: var(--color-green);
+  }
+  .chip-float .dim {
+    color: var(--color-text-subtle);
+  }
+
+  @media (max-width: 47.5rem) {
+    .chip-float,
+    .app__side {
+      display: none;
+    }
+
+    .laptop {
+      width: 100%;
+    }
+
+    .laptop__screen {
+      height: 230px;
+    }
+
+    .scene {
+      margin-top: 1.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .phone {
+      position: relative;
+      width: 150px;
+      height: 300px;
+      margin: -110px 8px 0 auto;
+      border-radius: 28px;
+    }
+
+    .phone__screen {
+      border-radius: 21px;
+    }
+  }
+
+  .hero__lede-short {
+    display: none;
+  }
+
+  /* Phones: a short, calm first screen — headline, one-line intro, two buttons. */
+  @media (max-width: 47.99rem) {
+    .hero__pill,
+    .scene,
+    .hero__lede-more {
+      display: none;
+    }
+
+    .hero__lede-short {
+      display: inline;
+    }
+
+    /* Left-aligned like every other section on phones; buttons full width */
+    .hero__inner {
+      align-items: stretch;
+      gap: 1.25rem;
+      padding-top: 3rem;
+      padding-bottom: 2.5rem;
+      text-align: left;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

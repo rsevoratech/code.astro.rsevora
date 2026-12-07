@@ -1,0 +1,95 @@
+---
+import { industries } from '../../data/home';
+---
+
+<section class="section section--flush-top" id="industries">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Industries</p>
+      <h2 class="display-2">
+        Built for how <span class="accent">your industry works.</span>
+      </h2>
+      <p class="lede">
+        Different industries, same discipline. A few of the sectors we build for — if yours isn’t here, we’ll still
+        speak your language quickly.
+      </p>
+    </div>
+
+    <ul class="industries" role="list">
+      {industries.map((industry, i) => (
+        <li class="industry reveal">
+          <span class="industry__num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="industry__name">{industry.name}</span>
+          <span class="industry__text">{industry.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .industries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-line);
+  }
+
+  .industry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.75rem;
+    background: var(--color-ink-2);
+    transition: background-color 0.4s var(--ease);
+  }
+
+  .industry:hover {
+    background: var(--color-surface-solid);
+  }
+
+  .industry__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-red-light);
+  }
+
+  .industry__name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-white);
+  }
+
+  .industry__text {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* Phones: two columns of compact tiles */
+  @media (max-width: 47.99rem) {
+    .industries {
+      grid-template-columns: 1fr 1fr;
+      border-radius: var(--radius);
+    }
+
+    .industry {
+      gap: 0.3rem;
+      padding: 1rem;
+    }
+
+    .industry__name {
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .industry__text {
+      font-size: var(--text-xs);
+      line-height: 1.45;
+    }
+  }
+</style>

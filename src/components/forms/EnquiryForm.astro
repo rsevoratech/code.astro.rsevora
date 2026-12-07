@@ -1,0 +1,165 @@
+---
+import '../../styles/forms.css';
+import { getCollection } from 'astro:content';
+import ConsentNotice from './ConsentNotice.astro';
+import { site } from '../../data/site';
+import { phonePattern, interests, budgets, timelines } from '../../data/forms';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<form
+  class="form"
+  method="post"
+  action={site.formEndpoint || undefined}
+  data-lead-form
+  data-endpoint={site.formEndpoint}
+  data-whatsapp={site.contact.whatsapp}
+  data-whatsapp-heading={`Hello ${site.name}, I have an enquiry.`}
+  data-email={site.contact.email}
+  data-email-subject="Website enquiry"
+>
+  <input type="hidden" name="formType" value="enquiry" />
+
+  <div class="form__row">
+    <div class="field">
+      <label class="field__label" for="e-name">
+        Full name <span class="field__required">(required)</span>
+      </label>
+      <input id="e-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Your name" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="e-org">
+        Company
+      </label>
+      <input
+        id="e-org"
+        name="organisation"
+        type="text"
+        autocomplete="organization"
+        maxlength="150"
+        placeholder="Company or organisation"
+      />
+    </div>
+  </div>
+
+  <div class="form__row">
+    <div class="field">
+      <label class="field__label" for="e-phone">
+        Phone / WhatsApp <span class="field__required">(required)</span>
+      </label>
+      <input
+        id="e-phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        required
+        pattern={phonePattern}
+        maxlength="25"
+        title="Enter a phone number with 10–15 digits, e.g. +91 98765 43210"
+        placeholder="+91 98765 43210"
+      />
+    </div>
+    <div class="field">
+      <label class="field__label" for="e-email">
+        Work email
+      </label>
+      <input
+        id="e-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="150"
+        placeholder="you@company.com"
+      />
+    </div>
+  </div>
+
+  <div class="form__row">
+    <div class="field">
+      <label class="field__label" for="e-interest">
+        What are you looking for? <span class="field__required">(required)</span>
+      </label>
+      <select id="e-interest" name="interest" required>
+        <option value="">Choose one…</option>
+        {interests.map((item) => (
+          <option value={item.label} data-id={item.id}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="e-service">
+        Service
+      </label>
+      <select id="e-service" name="service">
+        <option value="">Not sure yet</option>
+        {services.map(({ id, data }) => (
+          <option value={data.title} data-id={id}>
+            {data.title}
+          </option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="form__row">
+    {budgets.length > 0 && (
+      <div class="field">
+        <label class="field__label" for="e-budget">
+          Budget
+        </label>
+        <select id="e-budget" name="budget">
+          <option value="">Prefer not to say</option>
+          {budgets.map((item) => (
+            <option value={item}>{item}</option>
+          ))}
+        </select>
+      </div>
+    )}
+    <div class="field">
+      <label class="field__label" for="e-timeline">
+        Timeline
+      </label>
+      <select id="e-timeline" name="timeline">
+        <option value="">Not decided</option>
+        {timelines.map((item) => (
+          <option value={item}>{item}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="e-message">
+      Tell us about your project or problem <span class="field__required">(required)</span>
+    </label>
+    <textarea
+      id="e-message"
+      name="message"
+      required
+      maxlength="2000"
+      placeholder="What do you want to build, fix or improve? Mention any existing systems."
+    ></textarea>
+  </div>
+
+  <div class="form__trap" aria-hidden="true">
+    <label for="e-website">Leave this field empty</label>
+    <input id="e-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <ConsentNotice purpose="enquiry" />
+
+  <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+
+  <button type="submit" class="btn btn--primary form__submit">
+    Send enquiry
+  </button>
+</form>
+
+<script>
+  import { initLeadForms } from '../../scripts/lead-form';
+  initLeadForms();
+</script>

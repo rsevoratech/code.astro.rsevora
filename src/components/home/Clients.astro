@@ -1,0 +1,87 @@
+---
+import { clients } from '../../data/home';
+import { site } from '../../data/site';
+---
+
+<section class="clients" aria-label="Clients">
+  <div class="container clients__inner">
+    <p class="clients__label">Trusted by businesses across industries</p>
+    <ul class="clients__list" role="list">
+      {clients.map((client) => (
+        <li>{client}</li>
+      ))}
+    </ul>
+    {site.registrations.length > 0 && (
+      <ul class="clients__badges" role="list">
+        {site.registrations.map((item) => (
+          <li class="chip">
+            <span class="clients__ok" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .clients__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    padding-block: 3.5rem 4.5rem;
+  }
+
+  .clients__label {
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+  }
+
+  .clients__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 3.5rem;
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #6b717d;
+  }
+
+  .clients__badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0;
+  }
+
+  .clients__ok {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-green);
+  }
+
+  /* Phones: sit closer to the hero */
+  @media (max-width: 47.99rem) {
+    .clients__inner {
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding-block: 0.5rem 2.5rem;
+    }
+
+    .clients__list,
+    .clients__badges {
+      justify-content: flex-start;
+    }
+
+    .clients__list {
+      gap: 0.5rem 2rem;
+      font-size: 1.15rem;
+    }
+  }
+</style>

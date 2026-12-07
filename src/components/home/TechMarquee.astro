@@ -1,0 +1,42 @@
+---
+import { technologies } from '../../data/home';
+
+// Two copies side by side; the strip moves by exactly one copy, so the loop is seamless.
+---
+
+<section class="marquee" aria-label="Technologies we work with">
+  <p class="visually-hidden">We work with any technology, including {technologies.join(', ')}.</p>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => technologies.map((name) => <span>{name}</span>))}
+  </div>
+</section>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: 1.4rem;
+    border-block: 1px solid var(--color-line-soft);
+    background: var(--color-ink-2);
+  }
+
+  .marquee__track {
+    display: flex;
+    gap: 3.25rem;
+    width: max-content;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--color-text-subtle);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track {
+      animation: marquee 50s linear infinite;
+    }
+
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
+    }
+  }
+</style>

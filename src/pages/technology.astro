@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { technologyGroups, reasons } from '../data/home';
+
+const principles = [
+  {
+    title: 'Fit, not fashion',
+    text: 'We choose tools for your requirements, team and budget — not for our convenience.',
+  },
+  {
+    title: 'Work with what you have',
+    text: 'We extend and integrate your existing systems before suggesting a rewrite.',
+  },
+  { title: 'Built to be handed over', text: 'Mainstream, well-documented technology your own team can maintain.' },
+];
+---
+
+<BaseLayout
+  title="Technology"
+  description="Rsevora is not limited to any stack. We build with the technology that fits your needs — front end, mobile, back end, data and AI, cloud and DevOps."
+>
+  <PageHero
+    eyebrow="Technology"
+    title="Any stack."
+    accent="Chosen for your needs."
+    lede="We are not tied to any vendor or language. The lists below are examples of what our engineers work with every day — not the boundary of what we can do."
+  />
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="groups">
+        {technologyGroups.map((group) => (
+          <div class="group card reveal">
+            <h2>{group.name}</h2>
+            <ul role="list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How we choose</p>
+        <h2 class="display-3">
+          The right tool, <span class="accent">every time.</span>
+        </h2>
+      </div>
+      <div class="principles">
+        {[...principles, ...reasons.slice(1, 3)].map((item, i) => (
+          <div class="principle reveal">
+            <span class="principle__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which technology fits?" accent="Ask us." />
+</BaseLayout>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .group {
+    padding: 2rem;
+  }
+
+  .group h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .group ul {
+    display: grid;
+    padding: 0;
+  }
+
+  .group li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-line-soft);
+    color: var(--color-text-soft);
+  }
+
+  .group li:last-child {
+    border-bottom: 0;
+  }
+
+  .group:last-child {
+    border-color: var(--color-red);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .principle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .principle__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-red-light);
+  }
+
+  .principle h3 {
+    font-size: 1.3rem;
+  }
+
+  .principle p {
+    color: var(--color-text-muted);
+  }
+</style>

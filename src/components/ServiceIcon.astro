@@ -1,0 +1,35 @@
+---
+import {
+  BuildingComplex,
+  ChartLine,
+  Cloud,
+  Code,
+  LinkHorizontal,
+  Server,
+  ShieldCheck,
+  ShoppingCart,
+  Smartphone,
+} from '@lucide/astro';
+
+interface Props {
+  name: 'code' | 'building' | 'phone' | 'cart' | 'cloud' | 'chart' | 'link' | 'shield' | 'server';
+  size?: number;
+}
+
+const icons = {
+  code: Code,
+  building: BuildingComplex,
+  phone: Smartphone,
+  cart: ShoppingCart,
+  cloud: Cloud,
+  chart: ChartLine,
+  link: LinkHorizontal,
+  shield: ShieldCheck,
+  server: Server,
+};
+
+const { name, size = 26 } = Astro.props;
+const Icon = icons[name];
+---
+
+<Icon size={size} stroke-width={1.7} aria-hidden="true" />

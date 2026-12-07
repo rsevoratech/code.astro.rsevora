@@ -1,0 +1,288 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { Check } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { contactLinks } from '../../data/site';
+import { problems } from '../../data/home';
+
+export const getStaticPaths = (async () => {
+  const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+  return services.map((service) => ({ params: { slug: service.id }, props: { service, all: services } }));
+}) satisfies GetStaticPaths;
+
+const { service, all } = Astro.props;
+const { data } = service;
+const { Content } = await render(service);
+const problem = problems.find((item) => item.service === service.id);
+const others = all.filter((item) => item.id !== service.id).slice(0, 3);
+const enquiry = `/contact/?service=${service.id}#enquiry`;
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <PageHero eyebrow={data.title} title={data.heading} accent={data.accent} lede={data.lede}>
+    <div class="hero-actions enter enter--3">
+      <a href={contactLinks.booking} class="btn btn--primary">
+        Book a consultation
+      </a>
+      <a href={enquiry} class="btn btn--ghost">
+        Discuss your project
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container overview">
+      <div class="overview__text prose reveal">
+        <p class="eyebrow">Overview</p>
+        <Content />
+        {problem && (
+          <blockquote class="overview__quote">
+            “{problem.quote}”<span>{problem.answer}</span>
+          </blockquote>
+        )}
+      </div>
+      <div class="overview__card card reveal">
+        <h2>What we deliver</h2>
+        <ul class="check-list">
+          {data.deliverables.map((item) => (
+            <li>
+              <Check size={18} aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Outcomes</p>
+        <h2 class="display-3">
+          What changes <span class="accent">for your business.</span>
+        </h2>
+      </div>
+      <div class="outcomes">
+        {data.outcomes.map((outcome, i) => (
+          <div class="outcome reveal">
+            <span class="outcome__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{outcome.title}</h3>
+            <p>{outcome.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="reveal">
+        <p class="eyebrow">Typical projects</p>
+        <ul class="examples" role="list">
+          {data.examples.map((example) => (
+            <li>{example}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Technologies</p>
+        <p class="muted tech-note">
+          Examples, not limits — we work with whatever fits your needs and existing systems.
+        </p>
+        <ul class="tech" role="list">
+          {data.technologies.map((tech) => (
+            <li class="chip">{tech}</li>
+          ))}
+        </ul>
+        <a href="/technology/" class="link-arrow">
+          All technologies ›
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">More services</p>
+          <h2 class="display-4">
+            One team, <span class="accent">end to end.</span>
+          </h2>
+        </div>
+        <a href="/services/" class="link-arrow">
+          All services ›
+        </a>
+      </div>
+      <ul class="related" role="list">
+        {others.map(({ id, data: other }) => (
+          <li>
+            <a href={`/services/${id}/`} class="related__item card tile">
+              <h3>{other.title}</h3>
+              <p>{other.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .overview {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .overview {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    font-size: var(--text-md);
+    color: var(--color-text-soft);
+  }
+
+  .overview__quote {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border-left: 3px solid var(--color-red);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-white);
+  }
+
+  .overview__quote span {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+  }
+
+  .overview__card {
+    padding: 2rem;
+  }
+
+  .overview__card h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .outcome__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-red-light);
+  }
+
+  .outcome h3 {
+    font-size: 1.4rem;
+  }
+
+  .outcome p {
+    color: var(--color-text-muted);
+  }
+
+  .two-col {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 60rem) {
+    .two-col {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .two-col > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .examples {
+    display: grid;
+    width: 100%;
+    padding: 0;
+  }
+
+  .examples li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-line-soft);
+    font-size: 1.1rem;
+    color: var(--color-text);
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .tech .chip {
+    font-size: var(--text-sm);
+  }
+
+  .related {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    padding: 0;
+  }
+
+  .related__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.75rem;
+  }
+
+  .related__item h3 {
+    font-size: 1.3rem;
+  }
+
+  .related__item p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

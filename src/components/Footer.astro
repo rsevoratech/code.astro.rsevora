@@ -1,0 +1,144 @@
+---
+import Logo from './Logo.astro';
+import { site, contactLinks } from '../data/site';
+
+const year = new Date().getFullYear();
+const socials = Object.entries(site.social).filter(([, url]) => url);
+const socialLabels: Record<string, string> = { linkedin: 'LinkedIn', github: 'GitHub', instagram: 'Instagram' };
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo />
+        <p>
+          Software, cloud, data and AI — built, run and continuously improved for growing businesses and enterprises.
+        </p>
+        <p class="footer__contact">
+          <a href={contactLinks.tel}>{site.contact.phone}</a>
+          <a href={contactLinks.mailto}>{site.contact.email}</a>
+        </p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <div>
+          <h2>Services</h2>
+          <a href="/services/custom-software/">Custom software</a>
+          <a href="/services/enterprise-applications/">Enterprise apps</a>
+          <a href="/services/cloud-devops/">Cloud &amp; DevOps</a>
+          <a href="/services/data-analytics-ai/">Data &amp; AI</a>
+          <a href="/services/managed-it/">Managed IT</a>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <a href="/#about">About</a>
+          <a href="/work/">Case studies</a>
+          <a href="/#industries">Industries</a>
+          <a href="/technology/">Technology</a>
+        </div>
+        <div>
+          <h2>Get in touch</h2>
+          <a href="/contact/">Contact</a>
+          <a href={contactLinks.booking}>Book a meeting</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <span>
+        © {year} {site.legalName || site.name}
+      </span>
+      {socials.length > 0 && (
+        <span class="footer__social">
+          {socials.map(([name, url]) => (
+            <a href={url} target="_blank" rel="noopener">
+              {socialLabels[name] ?? name}
+            </a>
+          ))}
+        </span>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-line-soft);
+    background: rgb(8 9 12 / 0.85);
+    padding-block: 4rem 2.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 22rem;
+  }
+
+  .footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer__contact a {
+    color: var(--color-text-soft);
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.5rem;
+  }
+
+  .footer__nav div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer__nav h2 {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .footer a:hover {
+    color: var(--color-white);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 47.5rem) {
+    /* Room for the mobile action bar */
+    .footer {
+      padding-bottom: 7rem;
+    }
+  }
+</style>

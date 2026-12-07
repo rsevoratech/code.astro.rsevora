@@ -1,0 +1,37 @@
+---
+import { statement } from '../../data/home';
+
+const words = statement.split(' ');
+---
+
+<section class="statement">
+  <div class="container statement__inner">
+    <p class="statement__text">
+      {words.map((word) => (
+        <span class="light-word">{word} </span>
+      ))}
+    </p>
+    <a href="/technology/" class="link-arrow reveal">
+      See the technologies we work with ›
+    </a>
+  </div>
+</section>
+
+<style>
+  .statement__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: calc(69rem + var(--gutter) * 2);
+    padding-block: clamp(6rem, 4rem + 6vw, 9.5rem) clamp(5rem, 3rem + 6vw, 8.5rem);
+  }
+
+  .statement__text {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 1.2rem + 4vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--color-white);
+  }
+</style>

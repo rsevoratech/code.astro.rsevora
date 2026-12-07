@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Process from '../../components/home/Process.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Services"
+  description="Custom software, enterprise applications, web and mobile apps, cloud and DevOps, data and AI, integrations, security and managed IT — on any technology."
+>
+  <PageHero
+    eyebrow="Services"
+    title="End-to-end IT,"
+    accent="from strategy to support."
+    lede="Whatever your business needs — a new platform, a fix for an old one, or a team to run it all — we design, build, run and keep improving it, on any technology."
+  />
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <ul class="services" role="list">
+        {services.map(({ id, data }) => (
+          <li>
+            <a
+              href={`/services/${id}/`}
+              class:list={['service card tile reveal', { 'service--red': id === 'managed-it' }]}
+            >
+              <span class="service__icon">
+                <ServiceIcon name={data.icon} />
+              </span>
+              <h2>{data.title}</h2>
+              <p>{data.summary}</p>
+              <ul class="service__list" role="list">
+                {data.deliverables.slice(0, 3).map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <span class="service__more">Learn more ›</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Process />
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1.25rem;
+    padding: 0;
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: 2rem;
+  }
+
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    background: var(--color-raised);
+    color: var(--color-red-light);
+  }
+
+  .service h2 {
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  .service p {
+    color: var(--color-text-muted);
+  }
+
+  .service__list {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--color-line-soft);
+    font-size: var(--text-sm);
+    color: var(--color-text-soft);
+  }
+
+  .service__list li::before {
+    content: '— ';
+    color: var(--color-red-light);
+  }
+
+  .service__more {
+    margin-top: auto;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-red-light);
+  }
+
+  .service--red {
+    border-color: var(--color-red);
+    background: var(--color-red);
+  }
+
+  .service--red .service__icon {
+    background: rgb(255 255 255 / 0.16);
+    color: var(--color-white);
+  }
+
+  .service--red p,
+  .service--red .service__list,
+  .service--red .service__more,
+  .service--red .service__list li::before {
+    color: var(--color-white);
+  }
+
+  .service--red .service__list {
+    border-color: rgb(255 255 255 / 0.25);
+  }
+</style>

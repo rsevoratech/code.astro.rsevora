@@ -1,0 +1,39 @@
+---
+interface Props {
+  eyebrow: string;
+  /** Headline; `accent` is appended in red. */
+  title: string;
+  accent?: string;
+  lede?: string;
+}
+
+const { eyebrow, title, accent, lede } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow enter">{eyebrow}</p>
+    <h1 class="display-2 enter enter--1">
+      {title}
+      {accent && <span class="accent">{accent}</span>}
+    </h1>
+    {lede && <p class="lede enter enter--2">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(5rem, 3rem + 6vw, 8rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .page-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .page-hero h1 {
+    max-width: 62rem;
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import '../../styles/forms.css';
+import { site } from '../../data/site';
+import { privacy, privacyRequestTypes } from '../../data/privacy';
+
+const successMessage = `Thank you — we have received your request and will respond within ${privacy.responseTargetDays} days (at most ${privacy.responseMaxDays}).`;
+---
+
+<form
+  class="form"
+  method="post"
+  action={site.formEndpoint || undefined}
+  data-lead-form
+  data-endpoint={site.formEndpoint}
+  data-whatsapp={site.contact.whatsapp}
+  data-whatsapp-heading={`Hello ${site.name}, this is a privacy request.`}
+  data-email={site.contact.email}
+  data-email-subject="Privacy request"
+  data-success-message={successMessage}
+>
+  <input type="hidden" name="formType" value="privacy" />
+
+  <div class="field">
+    <label class="field__label" for="p-type">
+      Request <span class="field__required">(required)</span>
+    </label>
+    <select id="p-type" name="requestType" required>
+      <option value="">Choose a request…</option>
+      {privacyRequestTypes.map((type) => (
+        <option value={type}>{type}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="form__row">
+    <div class="field">
+      <label class="field__label" for="p-name">
+        Full name <span class="field__required">(required)</span>
+      </label>
+      <input id="p-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Your name" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="p-identifier">
+        Phone or email you used with us <span class="field__required">(required)</span>
+      </label>
+      <input
+        id="p-identifier"
+        name="identifier"
+        type="text"
+        required
+        maxlength="150"
+        placeholder="+91 98765 43210 or you@company.com"
+      />
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="p-message">
+      Details
+    </label>
+    <span class="field__hint" id="p-message-hint">
+      For corrections, tell us what to change. To nominate someone, give their name and contact details.
+    </span>
+    <textarea id="p-message" name="message" maxlength="2000" aria-describedby="p-message-hint"></textarea>
+  </div>
+
+  <div class="form__trap" aria-hidden="true">
+    <label for="p-website">Leave this field empty</label>
+    <input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="field__hint">We use these details only to verify your identity and act on this request.</p>
+
+  <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+
+  <button type="submit" class="btn btn--primary form__submit">
+    Send request
+  </button>
+</form>
+
+<script>
+  import { initLeadForms } from '../../scripts/lead-form';
+  initLeadForms();
+</script>

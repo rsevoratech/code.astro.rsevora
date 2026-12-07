@@ -1,0 +1,176 @@
+---
+/**
+ * Drawn preview of a project until a real screenshot is added.
+ * To use a screenshot instead, replace this component's use with an <Image>.
+ */
+interface Props {
+  kind: 'silverfox' | 'goatd' | 'generic';
+  title: string;
+}
+
+const { kind, title } = Astro.props;
+---
+
+<div class:list={['preview', `preview--${kind}`]} aria-hidden="true">
+  <div class="preview__bar">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="preview__screen">
+    {kind === 'silverfox' && (
+      <>
+        <span class="pv-nav" />
+        <span class="pv-title">Custom apparel, made to order</span>
+        <span class="pv-row">
+          <span class="pv-btn pv-btn--light" />
+          <span class="pv-btn pv-btn--wa" />
+        </span>
+        <span class="pv-grid">
+          <span />
+          <span />
+          <span />
+        </span>
+      </>
+    )}
+    {kind === 'goatd' && (
+      <>
+        <span class="pv-nav" />
+        <span class="pv-video">
+          <span class="pv-play" />
+        </span>
+        <span class="pv-title">From our farm to your table</span>
+        <span class="pv-row">
+          <span class="pv-btn pv-btn--wa" />
+          <span class="pv-btn pv-btn--ghost" />
+        </span>
+      </>
+    )}
+    {kind === 'generic' && (
+      <>
+        <span class="pv-nav" />
+        <span class="pv-title">{title}</span>
+        <span class="pv-grid">
+          <span />
+          <span />
+          <span />
+        </span>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .preview {
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius);
+    background: var(--color-raised);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+  }
+
+  .preview__bar {
+    display: flex;
+    gap: 6px;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .preview__bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-line-hover);
+  }
+
+  .preview__screen {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 16rem;
+    padding: 1.25rem;
+    background: var(--color-screen);
+  }
+
+  .preview--silverfox .preview__screen {
+    background: linear-gradient(160deg, #15171c, #0b0c0f);
+  }
+
+  .preview--goatd .preview__screen {
+    background: linear-gradient(160deg, #f5f1e8, #e9e2d0);
+  }
+
+  .pv-nav {
+    height: 8px;
+    width: 35%;
+    border-radius: 4px;
+    background: var(--color-line-hover);
+  }
+
+  .preview--goatd .pv-nav {
+    background: #c9bfa6;
+  }
+
+  .pv-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-white);
+  }
+
+  .preview--goatd .pv-title {
+    color: #2a2a1f;
+  }
+
+  .pv-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .pv-btn {
+    width: 6rem;
+    height: 1.9rem;
+    border-radius: 999px;
+  }
+
+  .pv-btn--light {
+    background: #e9e9ec;
+  }
+
+  .pv-btn--wa {
+    background: var(--color-whatsapp);
+  }
+
+  .pv-btn--ghost {
+    border: 1px solid #b4a98d;
+  }
+
+  .pv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .pv-grid span {
+    aspect-ratio: 4 / 5;
+    border-radius: 0.5rem;
+    background: var(--color-raised);
+  }
+
+  .pv-video {
+    display: grid;
+    place-items: center;
+    height: 6.5rem;
+    border-radius: 0.6rem;
+    background: linear-gradient(135deg, #6b7b3a, #3d4a1f);
+  }
+
+  .pv-play {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.85);
+  }
+</style>

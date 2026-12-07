@@ -1,0 +1,179 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkPreview from '../../components/WorkPreview.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export const getStaticPaths = (async () => {
+  const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const story = [
+  { label: 'Challenge', text: data.challenge },
+  { label: 'Solution', text: data.solution },
+  { label: 'Result', text: data.result },
+];
+---
+
+<BaseLayout title={`${data.title} — case study`} description={data.summary}>
+  <PageHero eyebrow={`Case study · ${data.industry}`} title={data.title} lede={data.summary}>
+    {data.url && (
+      <a href={data.url} class="btn btn--ghost visit enter enter--3" target="_blank" rel="noopener">
+        Visit the live site
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    )}
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="visual settle">
+        <WorkPreview kind={data.preview} title={data.title} />
+      </div>
+
+      <dl class="facts reveal">
+        <div>
+          <dt>Industry</dt>
+          <dd>{data.industry}</dd>
+        </div>
+        <div>
+          <dt>What we did</dt>
+          <dd>{data.services.join(' · ')}</dd>
+        </div>
+        <div>
+          <dt>Technology</dt>
+          <dd>{data.technologies.join(' · ')}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container story">
+      {story.map((part, i) => (
+        <div class="story__part reveal">
+          <span class="story__num">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class:list={{ accent: part.label === 'Result' }}>{part.label}</h2>
+          <p>{part.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose reveal">
+      <p class="eyebrow">The full story</p>
+      <Content />
+    </div>
+  </section>
+
+  {next && next.id !== project.id && (
+    <section class="section section--flush-top">
+      <div class="container">
+        <a href={`/work/${next.id}/`} class="next card tile">
+          <span class="eyebrow">Next case study</span>
+          <span class="next__title">{next.data.title} ›</span>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title="Want results like these?" accent="Let’s talk." />
+</BaseLayout>
+
+<style>
+  .visit {
+    align-self: flex-start;
+  }
+
+  .visual {
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .facts > div {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .facts dt {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  .facts dd {
+    margin: 0.4rem 0 0;
+    color: var(--color-text);
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  .story__part {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .story__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-red-light);
+  }
+
+  .story__part h2 {
+    font-size: var(--display-4);
+    letter-spacing: -0.03em;
+  }
+
+  .story__part p {
+    color: var(--color-text-soft);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: calc(48rem + var(--gutter) * 2);
+    font-size: var(--text-md);
+    color: var(--color-text-soft);
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 2rem;
+  }
+
+  .next__title {
+    font-family: var(--font-display);
+    font-size: var(--display-4);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-white);
+  }
+</style>

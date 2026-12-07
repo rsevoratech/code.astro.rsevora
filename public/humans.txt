@@ -1,0 +1,7 @@
+/* TEAM */
+Design & development: Rsevora
+Contact: rsevoratech@gmail.com
+
+/* SITE */
+Built with: Astro, TypeScript, plain CSS
+Hosting: Cloudflare

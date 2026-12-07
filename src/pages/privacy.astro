@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PrivacyRequestForm from '../components/forms/PrivacyRequestForm.astro';
+import { site, contactLinks } from '../data/site';
+import { privacy, dataItems } from '../data/privacy';
+---
+
+<BaseLayout
+  title="Privacy notice"
+  description={`How ${site.name} collects, uses and protects the personal data you share with us, and how to exercise your rights.`}
+>
+  <PageHero
+    eyebrow="Your privacy"
+    title="Privacy notice"
+    lede={`Last updated ${privacy.lastUpdated} · Version ${privacy.noticeVersion}`}
+  />
+
+  <section class="section section--flush-top">
+    <div class="container prose">
+      <p>
+        {site.name} ("we", "us") is the Data Fiduciary for the personal data you share with us through this website.
+        This notice explains, in plain language, what we collect, why, and how you can control it. It follows India's
+        Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025.
+      </p>
+      <p>
+        <em>
+          To read this notice in Hindi or any other language listed in the Eighth Schedule to the Constitution of India,
+          contact us and we will provide it.
+        </em>
+      </p>
+
+      <h2 id="what-we-collect">1. What we collect and why</h2>
+      <p>
+        We collect only what you type into our enquiry or privacy-request forms. We use it to respond to your enquiry,
+        prepare a proposal, and deliver any work you engage us for.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Personal data</th>
+              <th scope="col">Why we need it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dataItems.map(({ item, purpose }) => (
+              <tr>
+                <td>{item}</td>
+                <td>{purpose}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        When you submit a form we also record that you gave consent, the date and time, and which version of this notice
+        you saw. This lets us show that consent was given, as the law requires.
+      </p>
+
+      <h2 id="what-we-dont-do">2. What we do not do</h2>
+      <ul>
+        <li>We do not use advertising cookies, tracking pixels or third-party analytics that identify you.</li>
+        <li>We do not sell your data or share it with anyone for their own marketing.</li>
+        <li>We do not use your details for anything other than the purposes above.</li>
+      </ul>
+      <p>
+        Like all websites, our hosting provider automatically records technical information (such as IP address, browser
+        and time of visit) to keep the site secure and working. These logs are kept for up to one year.
+      </p>
+
+      <h2 id="consent">3. Your consent</h2>
+      <p>
+        We process your details only after you tick the consent box on a form. Consent is optional, but we cannot
+        respond to an online enquiry without it — you can always call, email or WhatsApp us instead.
+      </p>
+      <p>
+        Our services are intended for businesses and organisations. Forms must be submitted by someone aged 18 or older.
+      </p>
+
+      <h2 id="who-handles-it">4. Who handles your data</h2>
+      <p>Your data is accessible only to the {site.name} team and the service providers we use to run the website:</p>
+      <ul>
+        <li>
+          <strong>Google</strong> (Sheets, Gmail, Apps Script) — stores form submissions and delivers them to our inbox.
+        </li>
+        <li>
+          <strong>Cloudflare</strong> — serves the website and keeps the technical logs described above.
+        </li>
+        <li>
+          <strong>WhatsApp (Meta)</strong> — only if you choose to message us, or choose WhatsApp to send a form.
+        </li>
+        <li>
+          <strong>Our booking tool</strong> — only if you book a meeting through it, under its own privacy notice.
+        </li>
+      </ul>
+      <p>
+        These providers act on our instructions and may store data on servers outside India, as permitted under the Act.
+      </p>
+
+      <h2 id="retention">5. How long we keep it</h2>
+      <ul>
+        <li>
+          <strong>Enquiries</strong> are deleted automatically {privacy.retentionMonths} months after we receive them,
+          unless you become a client.
+        </li>
+        <li>
+          <strong>Client records</strong> are kept for as long as contracts, tax and accounting laws require.
+        </li>
+        <li>
+          <strong>Website technical logs</strong> are kept for up to one year.
+        </li>
+      </ul>
+
+      <h2 id="security">6. How we protect it</h2>
+      <p>
+        The website is served only over encrypted HTTPS. Form submissions are stored in Google accounts protected by
+        two-step verification, and access is limited to our team. Our providers encrypt data in transit and at rest.
+      </p>
+
+      <h2 id="your-rights">7. Your rights and how to use them</h2>
+      <p>You can, at any time and free of charge:</p>
+      <ul>
+        <li>
+          <strong>withdraw your consent</strong> — we will stop using your data and delete it;
+        </li>
+        <li>
+          <strong>access</strong> a summary of the data we hold about you and how we use it;
+        </li>
+        <li>
+          <strong>correct, complete or update</strong> your data;
+        </li>
+        <li>
+          <strong>erase</strong> your data, unless the law requires us to keep it;
+        </li>
+        <li>
+          <strong>nominate</strong> someone to exercise these rights for you if you are unable to;
+        </li>
+        <li>
+          <strong>raise a grievance</strong> about how we handle your data.
+        </li>
+      </ul>
+      <p>
+        Use the form below — it is as quick as the form you used to contact us. To help us find your records, give the
+        phone number or email address you used with us. You can also email
+        <a href={contactLinks.mailto}>{site.contact.email}</a> or WhatsApp us.
+      </p>
+      <p>
+        We aim to respond within {privacy.responseTargetDays} days, and always within {privacy.responseMaxDays} days.
+      </p>
+
+      <div class="request-form card">
+        <h3>Make a privacy request</h3>
+        <PrivacyRequestForm />
+      </div>
+
+      <h2 id="breaches">8. If something goes wrong</h2>
+      <p>
+        If a personal data breach affects you, we will tell you without delay — what happened, the likely impact, what
+        we are doing about it and what you can do — and we will report it to the Data Protection Board of India as
+        required.
+      </p>
+
+      <h2 id="complaints">9. Complaints to the Data Protection Board</h2>
+      <p>
+        Please contact us first so we can put things right. If you are not satisfied with our response, you may complain
+        to the <strong>Data Protection Board of India</strong> through the channels published by the Board and the
+        Ministry of Electronics and Information Technology at
+        <a href="https://www.meity.gov.in/" target="_blank" rel="noopener">
+          meity.gov.in
+        </a>
+        .
+      </p>
+
+      <h2 id="contact">10. Contact</h2>
+      <p>For any question about your personal data, contact our {privacy.contact.name}:</p>
+      <ul>
+        <li>
+          Email: <a href={`mailto:${privacy.contact.email}`}>{privacy.contact.email}</a>
+        </li>
+        <li>
+          Phone / WhatsApp: <a href={`tel:${privacy.contact.phone.replace(/\s+/g, '')}`}>{privacy.contact.phone}</a>
+        </li>
+      </ul>
+
+      <h2 id="changes">11. Changes to this notice</h2>
+      <p>
+        If we change this notice, we will publish the new version here with a new date and version number. If the change
+        affects how we use data you have already given us, we will ask for your consent again.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: calc(48rem + var(--gutter) * 2);
+    color: var(--color-text-muted);
+  }
+
+  .prose > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose h2 {
+    margin-top: 3rem;
+    font-size: var(--text-xl);
+    letter-spacing: -0.02em;
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  .prose strong {
+    color: var(--color-text);
+  }
+
+  .prose ul {
+    padding-left: 1.25rem;
+  }
+
+  .prose li + li {
+    margin-top: 0.4rem;
+  }
+
+  .prose a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  th,
+  td {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--color-surface-solid);
+    color: var(--color-text);
+  }
+
+  .request-form {
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 1rem + 2vw, 2rem);
+    color: var(--color-text);
+  }
+
+  .request-form h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+</style>

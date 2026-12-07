@@ -1,0 +1,202 @@
+---
+import { Check, Clock } from '@lucide/astro';
+import { offers } from '../../data/home';
+import { business } from '../../data/business';
+import { contactLinks } from '../../data/site';
+
+const interestFor: Record<string, string> = { 'Discovery sprint': 'sprint', 'Tech health audit': 'audit' };
+const hrefFor = (offer: (typeof offers)[number]) =>
+  offer.href === 'booking' ? contactLinks.booking : `/contact/?interest=${interestFor[offer.title] ?? 'other'}#enquiry`;
+---
+
+<section class="section" id="start">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Get started</p>
+      <h2 class="display-2">
+        Three easy <span class="accent">ways to start.</span>
+      </h2>
+      <p class="lede">No big commitment up front. Start small, see how we work, and decide from there.</p>
+    </div>
+
+    <div class="offers">
+      {offers.map((offer) => (
+        <div class:list={['offer card tile reveal', { 'offer--featured': offer.featured }]}>
+          {offer.featured && <span class="offer__badge">Best way to start</span>}
+          <p class="offer__tag">{offer.tag}</p>
+          <h3>{offer.title}</h3>
+          {(offer.price || offer.time) && (
+            <p class="offer__meta">
+              {offer.price && <span class="offer__price">{offer.price}</span>}
+              {offer.time && (
+                <span class="offer__time">
+                  <Clock size={15} aria-hidden="true" />
+                  {offer.time}
+                </span>
+              )}
+            </p>
+          )}
+          <p class="offer__gets-label">What you get</p>
+          <ul class="check-list">
+            {offer.gets.map((item) => (
+              <li>
+                <Check size={16} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a href={hrefFor(offer)} class:list={['btn btn--block', offer.featured ? 'btn--primary' : 'btn--ghost']}>
+            {offer.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    {business.projectsFrom && (
+      <p class="offers__from muted reveal">
+        Full projects typically start from <strong>{business.projectsFrom}</strong>.
+      </p>
+    )}
+  </div>
+</section>
+
+<style>
+  .offers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 2rem;
+  }
+
+  .offer--featured {
+    border-color: var(--color-red);
+    background: linear-gradient(180deg, var(--color-red-tint), var(--color-surface) 60%);
+  }
+
+  .offer__badge {
+    position: absolute;
+    top: -0.8rem;
+    left: 2rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-red);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-white);
+  }
+
+  .offer__tag {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  .offer h3 {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .offer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .offer__price {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-white);
+  }
+
+  .offer__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .offer__gets-label {
+    margin-top: 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .offer .check-list {
+    flex: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .offers__from {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .offers__from strong {
+    color: var(--color-white);
+  }
+
+  /* Phones: stacked. The recommended option first and in full; the others as short cards
+     (name, time, button) — their details are one tap away on the contact form. */
+  @media (max-width: 47.99rem) {
+    #start .lede {
+      display: none;
+    }
+
+    .offers {
+      gap: 0.75rem;
+      padding-top: 0.8rem;
+    }
+
+    .offer {
+      padding: 1.5rem;
+    }
+
+    .offer--featured {
+      order: -1;
+      margin-bottom: 0.5rem;
+    }
+
+    .offer:not(.offer--featured) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.25rem 1rem;
+      padding: 1rem 1.15rem;
+    }
+
+    .offer:not(.offer--featured) :is(.offer__tag, .offer__gets-label, .check-list) {
+      display: none;
+    }
+
+    .offer:not(.offer--featured) h3 {
+      font-size: 1.15rem;
+    }
+
+    .offer:not(.offer--featured) .offer__meta {
+      grid-row: 2;
+    }
+
+    .offer:not(.offer--featured) .btn {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: auto;
+      min-height: 2.5rem;
+      padding: 0.5rem 1rem;
+      font-size: var(--text-sm);
+    }
+  }
+</style>

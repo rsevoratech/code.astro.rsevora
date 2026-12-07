@@ -1,0 +1,61 @@
+---
+import { Building, MessageSquareMore, Route, Scale, ShieldCheck, Users } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Fold from '../components/Fold.astro';
+import Hero from '../components/home/Hero.astro';
+import Clients from '../components/home/Clients.astro';
+import TechMarquee from '../components/home/TechMarquee.astro';
+import Statement from '../components/home/Statement.astro';
+import Problems from '../components/home/Problems.astro';
+import Services from '../components/home/Services.astro';
+import Managed from '../components/home/Managed.astro';
+import Offers from '../components/home/Offers.astro';
+import Work from '../components/home/Work.astro';
+import Industries from '../components/home/Industries.astro';
+import Process from '../components/home/Process.astro';
+import Comparison from '../components/home/Comparison.astro';
+import Promises from '../components/home/Promises.astro';
+import About from '../components/home/About.astro';
+import Faq from '../components/home/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+
+<!--
+  Phones get a short, list-based page: hero, services (as a list), ways to start and our work,
+  then a "More about us" list of tap-to-open <Fold> cards. Blocks in .phone-hidden are left off
+  phones (Managed IT is in the services list). Tablets and desktops show every section in full.
+-->
+<BaseLayout>
+  <Hero />
+  <Clients />
+  <div class="phone-hidden">
+    <TechMarquee />
+    <Statement />
+    <Problems />
+  </div>
+  <Services />
+  <div class="phone-hidden">
+    <Managed />
+  </div>
+  <Offers />
+  <Work />
+  <Fold title="Industries" teaser="Built for how your industry works" icon={Building} group="More about us">
+    <Industries />
+  </Fold>
+  <Fold title="How we work" teaser="Five clear steps, from idea to always-on" icon={Route}>
+    <Process />
+  </Fold>
+  <Fold title="Why Rsevora" teaser="Big-firm capability, small-team attention" icon={Scale}>
+    <Comparison />
+  </Fold>
+  <Fold title="Our promise" teaser="What we put in writing, in every contract" icon={ShieldCheck}>
+    <Promises />
+  </Fold>
+  <Fold title="About us" teaser="Senior engineers, no technology limits" icon={Users}>
+    <About />
+  </Fold>
+  <Fold title="FAQ" teaser="Pricing, code ownership, NDAs and more" icon={MessageSquareMore}>
+    <Faq />
+  </Fold>
+  <CtaBand />
+</BaseLayout>

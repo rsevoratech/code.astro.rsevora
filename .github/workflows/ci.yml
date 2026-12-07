@@ -1,0 +1,37 @@
+# Merge gate: every push and pull request must type-check and build.
+# Branch protection on Master requires this check, so broken code can't reach production.
+name: CI
+
+on:
+  push:
+    branches: [Dev, Master]
+  pull_request:
+    branches: [Dev, Master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # astro check (types) + astro build; also validates src/data/site.ts
+      - run: pnpm build

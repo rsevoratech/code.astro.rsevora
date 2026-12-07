@@ -1,0 +1,105 @@
+---
+import { Plus } from '@lucide/astro';
+import { faqs } from '../../data/home';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<section class="section" id="faq">
+  <div class="container faq">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="display-2">
+        Questions, <span class="accent">answered.</span>
+      </h2>
+      <p class="lede">
+        Something else on your mind?{' '}
+        <a href="/contact/" class="link-arrow">
+          Ask us directly ›
+        </a>
+      </p>
+    </div>
+
+    <div class="faq__list">
+      {faqs.map((faq) => (
+        <details class="faq__item reveal">
+          <summary>
+            <span>{faq.q}</span>
+            <Plus size={22} aria-hidden="true" />
+          </summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .faq {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .faq .section-head {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+    }
+  }
+
+  .faq__list {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-white);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary svg {
+    flex: none;
+    color: var(--color-red-light);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .faq__item[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  .faq__item p {
+    padding-bottom: 1.5rem;
+    color: var(--color-text-muted);
+  }
+</style>

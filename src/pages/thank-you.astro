@@ -1,0 +1,75 @@
+---
+import { CircleCheck, MessageCircle } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, contactLinks } from '../data/site';
+
+const followUp = `Hello ${site.name}, I just sent an enquiry on your website. Sharing a few more details here.`;
+const followUpLink = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(followUp)}`;
+---
+
+<BaseLayout title="Thank you" noindex>
+  <section class="section thanks">
+    <div class="container thanks__inner">
+      <span class="thanks__icon enter">
+        <CircleCheck size={40} stroke-width={1.6} aria-hidden="true" />
+      </span>
+      <p class="eyebrow enter enter--1">Enquiry received</p>
+      <h1 class="display-2 enter enter--1">
+        Thank you. <span class="accent">We’re on it.</span>
+      </h1>
+      <p class="lede enter enter--2">
+        We’ll reply {site.contact.responseTime}. Have documents, screenshots or a brief to share? Send them on WhatsApp
+        or email them to <a href={contactLinks.mailto}>{site.contact.email}</a>.
+      </p>
+      <div class="thanks__actions enter enter--3">
+        <a href={followUpLink} class="btn btn--whatsapp" target="_blank" rel="noopener">
+          <MessageCircle size={18} aria-hidden="true" />
+          Share details on WhatsApp
+        </a>
+        <a href="/work/" class="btn btn--ghost">
+          See our work
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    min-height: 70vh;
+  }
+
+  .thanks__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .thanks__icon {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: var(--color-red);
+    color: var(--color-white);
+    box-shadow: 0 0 0 12px var(--color-red-tint);
+  }
+
+  .thanks .lede a {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .thanks__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

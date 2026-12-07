@@ -1,0 +1,277 @@
+---
+/**
+ * Decorative background running the full height of the page: drifting glows at intervals
+ * and a "signal line" in the left margin that fills with red as you scroll (scroll-linked in supporting browsers).
+ * Behind it all, fixed to the screen: a "processing" dot grid (canvas) — streams of red dots run down
+ * the columns like code, packets slide along rows and single dots flash like work being done.
+ * Visitors who prefer reduced motion get one still frame.
+ */
+const glows = [1, 2, 3, 4, 5, 6, 7];
+const nodes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+---
+
+<canvas class="code-dots" data-code-dots aria-hidden="true"></canvas>
+
+<div class="page-bg" aria-hidden="true">
+  {glows.map((n) => (
+    <div class={`page-bg__glow glow-${n}`}>
+      <span />
+    </div>
+  ))}
+  <div class="page-bg__line">
+    <div class="page-bg__trace"></div>
+  </div>
+  {nodes.map((n) => (
+    <div class={`page-bg__node node-${n}`} />
+  ))}
+</div>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-code-dots]');
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const RED = '255 82 82';
+
+    interface Stream {
+      x: number; // position in cells (float); the head snaps to the grid when drawn
+      y: number;
+      dx: number;
+      dy: number;
+      len: number;
+      speed: number; // cells per second
+    }
+    interface Blink {
+      c: number;
+      r: number;
+      age: number;
+      life: number;
+    }
+
+    let w = 0;
+    let h = 0;
+    let gap = 28;
+    let cols = 0;
+    let rows = 0;
+    let streams: Stream[] = [];
+    let blinks: Blink[] = [];
+    const grid = document.createElement('canvas');
+    const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+    function spawn(anywhere = false): Stream {
+      const len = Math.round(rand(6, 16));
+      const speed = rand(5, 14);
+      if (Math.random() < 0.22) {
+        // A packet sliding along a row
+        return {
+          x: anywhere ? rand(0, cols) : -len,
+          y: Math.floor(rand(0, rows)),
+          dx: 1,
+          dy: 0,
+          len,
+          speed: speed * 1.3,
+        };
+      }
+      return { x: Math.floor(rand(0, cols)), y: anywhere ? rand(0, rows) : -len, dx: 0, dy: 1, len, speed };
+    }
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth;
+      h = innerHeight;
+      gap = w < 768 ? 22 : 28;
+      cols = Math.ceil(w / gap) + 1;
+      rows = Math.ceil(h / gap) + 1;
+      for (const c of [canvas!, grid]) {
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+      }
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // The faint base grid is drawn once per resize
+      const g = grid.getContext('2d')!;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = 'rgb(255 255 255 / 0.11)';
+      for (let c = 0; c < cols; c++)
+        for (let r = 0; r < rows; r++) g.fillRect(c * gap + gap / 2 - 0.75, r * gap + gap / 2 - 0.75, 1.5, 1.5);
+      const count = Math.max(6, Math.round(cols * 0.55));
+      streams = Array.from({ length: count }, () => spawn(true));
+    }
+
+    function dot(c: number, r: number, radius: number, alpha: number, glow = false) {
+      if (c < 0 || r < 0 || c >= cols || r >= rows) return;
+      const x = c * gap + gap / 2;
+      const y = r * gap + gap / 2;
+      if (glow) {
+        ctx!.fillStyle = `rgb(${RED} / ${alpha * 0.18})`;
+        ctx!.beginPath();
+        ctx!.arc(x, y, radius * 3.2, 0, Math.PI * 2);
+        ctx!.fill();
+      }
+      ctx!.fillStyle = `rgb(${RED} / ${alpha})`;
+      ctx!.beginPath();
+      ctx!.arc(x, y, radius, 0, Math.PI * 2);
+      ctx!.fill();
+    }
+
+    function frame(dt: number) {
+      ctx!.clearRect(0, 0, w, h);
+      ctx!.drawImage(grid, 0, 0, w, h);
+
+      streams = streams.map((s) => {
+        s.x += s.dx * s.speed * dt;
+        s.y += s.dy * s.speed * dt;
+        const done = s.x - s.len > cols || s.y - s.len > rows;
+        return done ? spawn() : s;
+      });
+      for (const s of streams) {
+        const hc = Math.floor(s.x);
+        const hr = Math.floor(s.y);
+        for (let i = s.len - 1; i >= 0; i--) {
+          const fade = Math.pow(1 - i / s.len, 1.6);
+          dot(hc - s.dx * i, hr - s.dy * i, i === 0 ? 2.1 : 1.6, i === 0 ? 0.95 : 0.75 * fade, i === 0);
+        }
+      }
+
+      // Single dots firing, like work being processed
+      if (Math.random() < dt * 12)
+        blinks.push({ c: Math.floor(rand(0, cols)), r: Math.floor(rand(0, rows)), age: 0, life: rand(0.5, 1.1) });
+      blinks = blinks.filter((b) => (b.age += dt) < b.life);
+      for (const b of blinks) dot(b.c, b.r, 2, Math.sin((b.age / b.life) * Math.PI) * 0.9, true);
+    }
+
+    resize();
+    let resizeTimer = 0;
+    addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resize();
+        if (still) frame(0);
+      }, 150);
+    });
+
+    if (still) {
+      frame(0);
+    } else {
+      // About 30 frames a second is plenty for a background, and kinder to batteries
+      let last = performance.now();
+      let acc = 0;
+      const loop = (now: number) => {
+        const dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
+        acc += dt;
+        if (acc >= 1 / 30) {
+          frame(acc);
+          acc = 0;
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+</script>
+
+<style>
+  /* ---------- Processing dot grid ---------- */
+  .code-dots {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Calmer behind the middle of the screen, where the text is */
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, rgb(0 0 0 / 0.5), #000 100%);
+  }
+
+  @media (max-width: 47.99rem) {
+    .code-dots {
+      opacity: 0.75;
+    }
+  }
+
+  .glow-1 {
+    top: -4%;
+    left: -12%;
+    --glow: rgb(224 45 45 / 0.2);
+  }
+  .glow-2 {
+    top: 9%;
+    left: 62%;
+    --glow: rgb(224 45 45 / 0.13);
+    animation-delay: -4s;
+  }
+  .glow-3 {
+    top: 24%;
+    left: -18%;
+    --glow: rgb(139 156 255 / 0.07);
+    animation-delay: -8s;
+  }
+  .glow-4 {
+    top: 38%;
+    left: 58%;
+    --glow: rgb(224 45 45 / 0.14);
+    animation-delay: -2s;
+  }
+  .glow-5 {
+    top: 55%;
+    left: -14%;
+    --glow: rgb(224 45 45 / 0.12);
+    animation-delay: -6s;
+  }
+  .glow-6 {
+    top: 71%;
+    left: 60%;
+    --glow: rgb(139 156 255 / 0.07);
+    animation-delay: -10s;
+  }
+  .glow-7 {
+    top: 85%;
+    left: 10%;
+    --glow: rgb(224 45 45 / 0.18);
+    animation-delay: -3s;
+  }
+
+  .node-1 {
+    top: 1%;
+  }
+  .node-2 {
+    top: 8%;
+  }
+  .node-3 {
+    top: 15%;
+  }
+  .node-4 {
+    top: 22%;
+  }
+  .node-5 {
+    top: 29%;
+  }
+  .node-6 {
+    top: 36%;
+  }
+  .node-7 {
+    top: 43%;
+  }
+  .node-8 {
+    top: 50%;
+  }
+  .node-9 {
+    top: 57%;
+  }
+  .node-10 {
+    top: 64%;
+  }
+  .node-11 {
+    top: 71%;
+  }
+  .node-12 {
+    top: 78%;
+  }
+  .node-13 {
+    top: 85%;
+  }
+  .node-14 {
+    top: 92%;
+  }
+</style>

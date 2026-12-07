@@ -1,0 +1,65 @@
+---
+import { site } from '../../data/site';
+import { privacy } from '../../data/privacy';
+
+interface Props {
+  /** What the person is sending, e.g. "enquiry". */
+  purpose: string;
+}
+
+const { purpose } = Astro.props;
+---
+
+<!--
+  Point-of-collection notice (DPDP Rules, rule 3): shown before data is submitted,
+  understandable on its own, with a link to the full notice and to withdraw consent.
+-->
+<div class="notice" role="note" aria-label="Privacy notice">
+  <p>
+    <strong>How we use your details.</strong>
+    {site.name} uses the details in this form only to respond to your {purpose} and prepare a proposal. They are stored
+    securely with Google (Sheets and Gmail) and deleted {privacy.retentionMonths} months after we receive them unless
+    you become a client. We never sell your data or use it for unrelated marketing.
+  </p>
+  <p>
+    You can withdraw consent, or ask to see, correct or erase your data, at any time using the
+    <a href="/privacy/#your-rights">online request form</a>. Read the full <a href="/privacy/">privacy notice</a>.
+  </p>
+</div>
+
+<input type="hidden" name="noticeVersion" value={privacy.noticeVersion} />
+
+<label class="consent">
+  <input type="checkbox" name="consent" value="yes" required />
+  <span>
+    I am 18 or older and I consent to {site.name} processing the details above to respond to my {purpose}, as described
+    in the privacy notice.
+  </span>
+</label>
+<!-- Shown by lead-form.ts while the box is unticked. -->
+<p class="consent__hint" data-consent-hint hidden>
+  Tick the box above to send your {purpose}.
+</p>
+
+<style>
+  .notice {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: rgb(8 9 12 / 0.6);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .notice strong {
+    color: var(--color-text);
+  }
+
+  .notice a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

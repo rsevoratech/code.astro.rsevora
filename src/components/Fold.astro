@@ -1,0 +1,195 @@
+---
+/**
+ * Phones: the wrapped section collapses into a one-line card that opens on tap.
+ * Tablets and desktops: the section shows in full, exactly as without the wrapper.
+ *
+ * Starts closed (no flash on phones); the script below opens every fold on wider screens,
+ * and ::details-content keeps the content visible there even before the script runs.
+ */
+import { ChevronDown } from '@lucide/astro';
+
+interface Props {
+  title: string;
+  teaser: string;
+  /** A Lucide icon component. */
+  icon: any;
+  /** Small label above the card on phones, to start a group of folds. */
+  group?: string;
+}
+
+const { title, teaser, icon: Icon, group } = Astro.props;
+---
+
+{group && <p class="fold-group">{group}</p>}
+<details class="fold" data-fold>
+  <summary class="fold__summary">
+    <span class="fold__icon">
+      <Icon size={20} stroke-width={1.8} aria-hidden="true" />
+    </span>
+    <span class="fold__text">
+      <strong>{title}</strong>
+      <span>{teaser}</span>
+    </span>
+    <ChevronDown size={20} class="fold__chevron" aria-hidden="true" />
+  </summary>
+  <slot />
+</details>
+
+<script>
+  const phone = matchMedia('(max-width: 47.99rem)');
+  const folds = [...document.querySelectorAll<HTMLDetailsElement>('[data-fold]')];
+
+  // A link such as /#faq must open the fold that holds its target.
+  function openForHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    const fold = target?.closest<HTMLDetailsElement>('[data-fold]');
+    if (target && fold && !fold.open) {
+      fold.open = true;
+      target.scrollIntoView();
+    }
+  }
+
+  function sync() {
+    folds.forEach((fold) => (fold.open = !phone.matches));
+    if (phone.matches) openForHash();
+  }
+
+  sync();
+  phone.addEventListener('change', sync);
+  addEventListener('hashchange', openForHash);
+</script>
+
+<style>
+  .fold-group {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .fold__summary {
+      display: none;
+    }
+
+    .fold::details-content {
+      content-visibility: visible;
+      display: contents;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .fold-group {
+      display: block;
+      padding: 0 var(--gutter) 0.85rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    .fold {
+      margin: 0 var(--gutter) 0.6rem;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-sm);
+      background: rgb(18 20 26 / 0.7);
+      transition: border-color 0.25s var(--ease);
+    }
+
+    .fold[open] {
+      border-color: var(--color-line-strong);
+    }
+
+    .fold__summary {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.95rem 1rem;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .fold__summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .fold__icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.7rem;
+      background: var(--color-red-tint);
+      color: var(--color-red-light);
+    }
+
+    .fold__text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .fold__text strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-white);
+    }
+
+    .fold__text span {
+      font-size: var(--text-xs);
+      line-height: 1.4;
+      color: var(--color-text-muted);
+    }
+
+    .fold :global(.fold__chevron) {
+      flex: none;
+      color: var(--color-text-subtle);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .fold[open] :global(.fold__chevron) {
+      transform: rotate(180deg);
+      color: var(--color-red-light);
+    }
+
+    /* Inside an open fold the card itself is the frame: drop the section's own spacing,
+       background and heading (the summary already names it). */
+    .fold > :global(section) {
+      padding-block: 0.25rem 1.25rem !important;
+      border: 0;
+      background: none;
+    }
+
+    .fold > :global(section .container) {
+      padding-inline: 1rem;
+    }
+
+    .fold > :global(section .section-head) {
+      margin-bottom: 1rem;
+    }
+
+    .fold > :global(section .section-head > .eyebrow),
+    .fold > :global(section .section-head > h2),
+    .fold > :global(section .section-head > div > .eyebrow),
+    .fold > :global(section .section-head > div > h2) {
+      display: none;
+    }
+
+    /* Swipe rows bleed to the screen edge; inside a card, bleed to the card edge. */
+    .fold > :global(section .swipe) {
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      scroll-padding-inline: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fold,
+    .fold :global(.fold__chevron) {
+      transition: none;
+    }
+  }
+</style>
