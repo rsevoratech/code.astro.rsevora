@@ -47,8 +47,12 @@ export const technologyGroups = [
   },
 ];
 
-export const statement =
-  'We don’t hand over code and disappear. We build it, run it and keep improving it — with whatever technology it takes — while you focus on the business.';
+/** The big statement under the hero: a short headline, three beats (the last in red) and one supporting line. */
+export const statement = {
+  headline: 'Launch is where we start, not where we stop.',
+  beats: ['Built by us.', 'Run by us.', 'Improved by us.'],
+  support: 'With whatever technology it takes — while you focus on the business.',
+};
 
 export const problems = [
   {

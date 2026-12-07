@@ -1,16 +1,23 @@
 ---
 import { statement } from '../../data/home';
 
-const words = statement.split(' ');
+const words = statement.headline.split(' ');
+const lastBeat = statement.beats.length - 1;
 ---
 
 <section class="statement">
   <div class="container statement__inner">
-    <p class="statement__text">
+    <h2 class="statement__title">
       {words.map((word) => (
         <span class="light-word">{word} </span>
       ))}
+    </h2>
+    <p class="statement__beats reveal">
+      {statement.beats.map((beat, i) => (
+        <span class:list={{ accent: i === lastBeat }}>{beat} </span>
+      ))}
     </p>
+    <p class="statement__support reveal">{statement.support}</p>
     <a href="/technology/" class="link-arrow reveal">
       See the technologies we work with ›
     </a>
@@ -21,17 +28,41 @@ const words = statement.split(' ');
   .statement__inner {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    max-width: calc(69rem + var(--gutter) * 2);
-    padding-block: clamp(6rem, 4rem + 6vw, 9.5rem) clamp(5rem, 3rem + 6vw, 8.5rem);
+    max-width: calc(62rem + var(--gutter) * 2);
+    padding-block: clamp(4.5rem, 3rem + 4vw, 7rem) clamp(4rem, 2.5rem + 4vw, 6.5rem);
   }
 
-  .statement__text {
+  /* 1. The headline — largest, words light up as it scrolls into view */
+  .statement__title {
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 1.2rem + 4vw, 4.1rem);
+    font-size: clamp(2.4rem, 1.2rem + 4.4vw, 4.6rem);
     font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     color: var(--color-white);
+    text-wrap: balance;
+  }
+
+  /* 2. Three short beats */
+  .statement__beats {
+    margin-top: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-text-soft);
+  }
+
+  /* 3. Supporting line at reading size */
+  .statement__support {
+    max-width: 38rem;
+    margin-top: 1rem;
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+
+  .statement__inner .link-arrow {
+    margin-top: 1.75rem;
   }
 </style>
